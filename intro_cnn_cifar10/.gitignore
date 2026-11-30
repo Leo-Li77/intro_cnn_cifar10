@@ -1,0 +1,16 @@
+# 忽略数据和训练产物，避免仓库变胖
+dataset/
+logs_train/
+model_i/*.pth
+test_set/*
+!test_set/.gitkeep
+
+__pycache__/
+*.pyc
+venv/
+.venv/
+curve.png
+
+download.log
+*.part*
+*.manifest
