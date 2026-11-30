@@ -1,1 +1,0 @@
-# intro_cnn_cifar10
