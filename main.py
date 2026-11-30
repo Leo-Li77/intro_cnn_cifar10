@@ -115,7 +115,7 @@ if __name__ == '__main__':
     # 简单验证：喂一个 64 张 32x32 彩色图的假 batch，看输出形状对不对
     model = VisionNet()
     print(model)
-    x = torch.ones((64, 3, 32, 32))  # TODO
+    x = torch.ones((64, 3, 32, 32))  # TODO (64 张图，是怎么处理的，尤其是在全连接层那块)
     print(x)
     out = model(x)
     print("输入形状:", x.shape)
