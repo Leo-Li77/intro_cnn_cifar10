@@ -1,0 +1,9 @@
+# PyTorch 依赖（CPU 版即可）
+torch>=1.8.0
+torchvision>=0.9.0
+
+# 图像读取（test.py 用）
+pillow>=8.0.0
+
+# 可选：训练曲线可视化（不装也能正常训练）
+tensorboard>=2.5.0
