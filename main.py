@@ -120,4 +120,19 @@ if __name__ == '__main__':
     out = model(x)
     print("输入形状:", x.shape)
     print("输出形状:", out.shape)
-    print("参数量:", f"{sum(p.numel() for p in model.parameters()):,}")
+    print("参数量:", f"{sum(p.numel() for p in model.parameters()):,}")  # TODO (参数量是怎么计算的)
+    """
+    CNN 参数量计算公式：
+    当 bias = True 时（默认），parameters = kernel_size * kernel_size * in_channels * out_channels + out_channels
+    当 bias = False 时，parameters = kernel_size * kernel_size * in_channels * out_channels
+
+    BatchNorm2d 参数量计算公式：
+    当 affine = True 时（默认），parameters = 2 * num_features
+    当 affine = False 时，parameters = 0
+
+    Linear 参数量计算公式：
+    当 bias = True 时（默认），parameters = in_features * out_features + out_features
+    当 bias = False 时，parameters = in_features * out_features
+
+    # TODO (为什么)
+    """
