@@ -82,10 +82,20 @@ test_data_size = len(test_data)
 print(f"训练数据集长度为：{train_data_size}")
 print(f"测试数据集长度为：{test_data_size}")
 
+"""
+DataLoader 对象是一个可迭代对象（Iterable），每次迭代返回一个 batch 的数据。
+其作用为：
+dataset 为一个数据集对象，相当于一整箱图；
+DataLoader 会这箱图分成若干批，每次迭代返回一批图（batch），每批图的数量为 batch_size。
+"""
+
 train_dataloader = DataLoader(train_data, batch_size=BATCH_SIZE, shuffle=True)
 test_dataloader = DataLoader(test_data, batch_size=BATCH_SIZE, shuffle=False)
 
 # ---------------- ② 模型装配 ----------------
+"""
+to(device) 将模型对象或者张量对象转到指定设备上（CPU/GPU）运行
+"""
 model = VisionNet().to(device)
 
 loss_fn = nn.CrossEntropyLoss().to(device)          # 多分类标配：交叉熵
