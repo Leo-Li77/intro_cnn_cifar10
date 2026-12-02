@@ -14,3 +14,5 @@ curve.png
 download.log
 *.part*
 *.manifest
+
+study.py

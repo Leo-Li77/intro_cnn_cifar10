@@ -39,6 +39,13 @@ print(f"使用设备: {device}")
 
 # ---------------- ① 数据准备 ----------------
 # 训练集：做数据增强，让模型见到更多变化，泛化更好
+
+"""
+创建 train_transform 和 test_transform 两个 transforms 对象，
+用于训练集和测试集的图像预处理。训练集先数据增强，再转换为张量并归一化；
+测试集只转换为张量并归一化。
+"""
+
 train_transform = torchvision.transforms.Compose([
     torchvision.transforms.RandomHorizontalFlip(),      # 随机左右翻转
     torchvision.transforms.RandomCrop(32, padding=4),   # 先补 4 像素边，再随机裁回 32x32
@@ -52,6 +59,14 @@ test_transform = torchvision.transforms.Compose([
     torchvision.transforms.ToTensor(),
     torchvision.transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
 ])
+
+"""
+获取数据集对象
+CIFAR10 数据集类是 VisionDataset 的子类，VisionDataset 是 Dataset 的子类，
+Dataset 是 IterableDataset 的子类，IterableDataset 是 torch.nn.Module 的子类。
+CIFAR10 对象有 self.data 属性，是一个 numpy 数组，形状为 (50000, 32, 32, 3)，
+格式为 (N, H, W, C)。
+"""
 
 # download=True：第一次运行会自动下载 CIFAR-10 到 ./dataset（约 170MB）
 train_data = torchvision.datasets.CIFAR10("./dataset", train=True,
