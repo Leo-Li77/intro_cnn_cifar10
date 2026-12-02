@@ -114,9 +114,9 @@ if __name__ == '__main__':
 
     # 简单验证：喂一个 64 张 32x32 彩色图的假 batch，看输出形状对不对
     model = VisionNet()
-    print(model)
+    # print(model)
     x = torch.ones((64, 3, 32, 32))  # TODO (64 张图，是怎么处理的，尤其是在全连接层那块)
-    print(x)
+    # print(x)
     out = model(x)
     print("输入形状:", x.shape)
     print("输出形状:", out.shape)
@@ -136,3 +136,18 @@ if __name__ == '__main__':
 
     # TODO (为什么)
     """
+
+    """
+    parameters() 返回的是一个生成器，里面是模型的所有参数（张量），
+    这些参数是可以训练的，通常是权重和偏置。
+    """
+
+    for param in model.parameters():
+        print(param.shape)
+
+    # 分步计算
+    params = [param.numel() for param in model.parameters()]
+    print(sum(params))
+
+    # 直接计算
+    print(sum(p.numel() for p in model.parameters() if p.requires_grad))
