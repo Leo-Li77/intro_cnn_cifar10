@@ -34,6 +34,9 @@ LEARNING_RATE = 1e-2    # 原项目是 1e-1，配 SGD 太大会震荡甚至变�
 
 # ---------------- 设备 ----------------
 # 原项目写死了 cuda，没有 NVIDIA 显卡会直接崩溃，这里改成自动判断
+"""
+device 对象，包含 type (str) 属性
+"""
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"使用设备: {device}")
 
