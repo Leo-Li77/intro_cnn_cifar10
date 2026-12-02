@@ -97,7 +97,11 @@ test_dataloader = DataLoader(test_data, batch_size=BATCH_SIZE, shuffle=False)
 to(device) 将模型对象或者张量对象转到指定设备上（CPU/GPU）运行
 """
 model = VisionNet().to(device)
-
+"""
+指定损失函数，将损失函数对象 loss_fn 转到指定设备上运行
+构造优化器对象 optimizer，指定优化算法、学习率，传入要优化的参数
+构造学习率调度器对象 scheduler，指定优化器、步长、衰减率
+"""
 loss_fn = nn.CrossEntropyLoss().to(device)          # 多分类标配：交叉熵
 optimizer = torch.optim.SGD(model.parameters(), lr=LEARNING_RATE)
 scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=10, gamma=0.5)  # 每 10 轮学习率减半
